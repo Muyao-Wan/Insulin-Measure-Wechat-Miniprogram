@@ -1,0 +1,143 @@
+page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #c8e6c9 0%, #e8f5e9 30%, #f1f8e9 70%, #f5f5f5 100%);
+  background-attachment: fixed;
+}
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 60rpx;
+}
+
+/* ===== 醒目声明框（复用主页样式） ===== */
+.disclaimer-box {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 50%, #ffebee 100%);
+  border: 3rpx solid #ef5350;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.disclaimer-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #c62828;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.disclaimer-main {
+  font-size: 28rpx;
+  color: #b71c1c;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.history-list {
+  margin-top: 20rpx;
+}
+
+.history-item {
+  width: 690rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.history-date {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.history-dose {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #07c160;
+}
+
+.history-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 200rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+}
+
+.empty-disclaimer {
+  font-size: 24rpx;
+  color: #ff9800;
+  margin-top: 16rpx;
+  font-weight: 500;
+}
+
+.btn-wrapper {
+  padding: 40rpx 0;
+}
+
+.btn-clear {
+  width: 100%;
+  background-color: #fff;
+  color: #ff4d4f;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #ff4d4f;
+}
+
+.btn-clear::after {
+  border: none;
+}
+
+/* ===== 底部持久免责声明 ===== */
+.footer-disclaimer {
+  margin-top: 50rpx;
+  padding: 24rpx 28rpx;
+  background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 50%, #fff8e1 100%);
+  border: 2rpx solid #ff9800;
+  border-radius: 20rpx;
+  opacity: 0.85;
+}
+
+.footer-disclaimer text {
+  font-size: 22rpx;
+  color: #bf360c;
+  line-height: 1.7;
+  text-align: center;
+  display: block;
+}

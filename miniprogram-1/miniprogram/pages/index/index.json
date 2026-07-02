@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "胰岛素补打量计算",
+  "usingComponents": {
+    "cloud-tip-modal": "/components/cloudTipModal/index"
+  }
+}

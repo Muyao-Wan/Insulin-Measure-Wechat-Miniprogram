@@ -1,0 +1,180 @@
+<view class="container">
+  <view class="page-title">胰岛素补打量计算</view>
+  <view class="history-btn" bindtap="goToHistory">
+    <text class="history-text">历史</text>
+  </view>
+
+  <!-- 醒目声明 -->
+  <view class="disclaimer-box">
+    <view class="disclaimer-title">⚠️ 重要声明</view>
+    <view class="disclaimer-main">计算结果仅供参考，不作为医疗决策依据。胰岛素用法用量因人而异，请在医生指导下使用。使用者自行承担风险，开发者不承担任何责任。</view>
+  </view>
+
+  <!-- 注意事项 -->
+  <view class="warning-box">
+    <text class="warning-title">⚠️ 注意事项</text>
+    <view class="warning-list">
+      <text class="warning-item">• 肾功能不全者需减少剂量（肾脏是胰岛素主要代谢器官）</text>
+      <text class="warning-item">• 青春期 / 妊娠期可能需要更高剂量（遵医嘱）</text>
+      <text class="warning-item">• 严重感染 / 手术 / 应激状态下剂量通常需增加（遵医嘱）</text>
+      <text class="warning-item">• 酮症酸中毒等急症需静脉输注，不适用本估算方法</text>
+    </view>
+  </view>
+
+  <!-- 第一区：胰岛素每日总剂量 & 补打类型 -->
+  <view class="section-wrapper">
+    <view class="section-line"></view>
+    <view class="section-title">胰岛素每日总剂量 & 补打类型</view>
+    <view class="section-line"></view>
+  </view>
+
+  <view class="form-item">
+    <view class="label-row">
+      <text class="label">是否有医嘱</text>
+    </view>
+    <picker mode="selector" range="{{tddSources}}" value="{{tddSourceIndex}}" bindchange="onTddSourceChange">
+      <view class="picker-field">{{tddSources[tddSourceIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-item" wx:if="{{tddSourceIndex === 0}}">
+    <view class="label-row">
+      <text class="label">每日总剂量</text>
+      <text class="label-unit">单位/天</text>
+    </view>
+    <input class="input-field" type="digit" placeholder="请输入每日总剂量" value="{{tddValue}}" bindinput="onTddValueInput" />
+    <text class="hint">有效范围：10-200 单位/天</text>
+  </view>
+
+  <view class="form-item">
+    <view class="label-row">
+      <text class="label">补打类型</text>
+    </view>
+    <picker mode="selector" range="{{injectionTypes}}" value="{{injectionTypeIndex}}" bindchange="onInjectionTypeChange">
+      <view class="picker-field">{{injectionTypes[injectionTypeIndex]}}</view>
+    </picker>
+    <text class="hint" wx:if="{{injectionTypeIndex === 0}}">高血糖校正量：用于纠正当前高于目标的血糖值（不区分餐前/餐后），使用1500/1800法则</text>
+    <text class="hint" wx:if="{{injectionTypeIndex === 1}}">基础调整：基于FPG空腹血糖方案，每3天调整1次</text>
+  </view>
+
+  <view class="form-item" wx:if="{{tddSourceIndex === 1}}">
+    <view class="label-row">
+      <text class="label">糖尿病类型</text>
+    </view>
+    <picker mode="selector" range="{{dmTypes}}" value="{{dmTypeIndex}}" bindchange="onDmTypeChange">
+      <view class="picker-field">{{dmTypes[dmTypeIndex]}}</view>
+    </picker>
+    <text class="hint">1型/妊娠：体重×0.5；2型：体重×0.7</text>
+  </view>
+
+  <!-- 第二区：基本信息（体重 + 血糖） -->
+  <view class="section-wrapper">
+    <view class="section-line"></view>
+    <view class="section-title">基本信息 & 血糖</view>
+    <view class="section-line"></view>
+  </view>
+
+  <view class="form-item">
+    <view class="label-row">
+      <text class="label">体重</text>
+      <text class="label-unit">kg</text>
+    </view>
+    <input class="input-field" type="digit" placeholder="请输入体重" value="{{weight}}" bindinput="onWeightInput" />
+    <text class="hint">有效范围：20-200 kg</text>
+  </view>
+
+  <view class="form-item">
+    <view class="label-row">
+      <text class="label">当前血糖</text>
+      <text class="label-unit">mmol/L</text>
+    </view>
+    <input class="input-field" type="digit" placeholder="{{injectionTypeIndex === 1 ? '请输入空腹血糖值' : '请输入当前测定血糖值'}}" value="{{currentBloodSugar}}" bindinput="onCurrentBloodSugarInput" />
+    <text class="hint">有效范围：2.0-35.0 mmol/L</text>
+  </view>
+
+  <view class="form-item" wx:if="{{injectionTypeIndex === 0}}">
+    <view class="label-row">
+      <text class="label">目标血糖</text>
+      <text class="label-unit">mmol/L</text>
+    </view>
+    <input class="input-field" type="digit" placeholder="请输入期望达到的血糖值" value="{{targetBloodSugar}}" bindinput="onTargetBloodSugarInput" />
+    <text class="hint">有效范围：4.0-12.0 mmol/L（即控制目标）</text>
+  </view>
+
+  <!-- 第三区：胰岛素选择（仅高血糖校正量显示） -->
+  <block wx:if="{{injectionTypeIndex === 0}}">
+    <view class="section-wrapper">
+      <view class="section-line"></view>
+      <view class="section-title">胰岛素选择</view>
+      <view class="section-line"></view>
+    </view>
+
+    <view class="premix-note">注：本程序暂不支持预混胰岛素计算</view>
+
+    <view class="form-item">
+      <view class="label-row">
+        <text class="label">胰岛素</text>
+      </view>
+      <picker mode="selector" range="{{mainInsulinList}}" range-key="name" value="{{insulinIndex}}" bindchange="onInsulinChange">
+        <view class="picker-field">{{mainInsulinList[insulinIndex].name}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{showCustomInput}}">
+      <view class="label-row">
+        <text class="label">胰岛素种类</text>
+      </view>
+      <picker mode="selector" range="{{insulinTypes}}" value="{{insulinTypeIndex}}" bindchange="onInsulinTypeChange">
+        <view class="picker-field">{{insulinTypes[insulinTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{showCustomInput}}">
+      <view class="label-row">
+        <text class="label">胰岛素名称</text>
+      </view>
+      <input class="input-field" placeholder="请输入胰岛素名称" value="{{customInsulin}}" bindinput="onCustomInsulinInput" />
+    </view>
+  </block>
+
+  <view class="btn-wrapper">
+    <button class="btn-calculate" type="primary" bindtap="onCalculate">计算补打量</button>
+  </view>
+
+  <view class="result-section" wx:if="{{showResult}}">
+    <view class="result-title">计算结果</view>
+    <view class="result-item" wx:if="{{!isBasalMode}}">
+      <text class="result-label">血糖差值</text>
+      <text class="result-value">{{bloodSugarDiff}} mmol/L</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">每日总剂量</text>
+      <text class="result-value">{{estimatedTDD}} 单位/天</text>
+    </view>
+    <view class="result-item highlight">
+      <text class="result-label">建议{{doseDirection}}量</text>
+      <text class="result-value big">{{doseAbs}} 单位</text>
+    </view>
+    <view class="result-item highlight" wx:if="{{isBasalMode && adjustedTotalTDD}}">
+      <text class="result-label">调整后基础胰岛素总量</text>
+      <text class="result-value big">{{adjustedTotalTDD}} 单位/天</text>
+      <text class="dose-note">(原TDD {{estimatedTDD}} {{doseDirection === '补充' ? '+' : ''}}{{insulinDose}})</text>
+    </view>
+    <view class="result-item basis">
+      <text class="result-label">计算依据</text>
+      <text class="result-value small">{{calculationBasis}}</text>
+    </view>
+    <view class="result-disclaimer">
+      <text>⚠️ 以上结果仅为数学估算，不构成医疗建议，请务必咨询医生后执行</text>
+    </view>
+  </view>
+
+  <view class="btn-wrapper" wx:if="{{showResult}}">
+    <button class="btn-save" bindtap="onSaveAndReset">保存并清空</button>
+  </view>
+
+  <!-- 底部持久免责声明 -->
+  <view class="footer-disclaimer">
+    <text>⚕️ 免责声明：本工具所有计算结果仅供参考，不构成任何医疗建议。胰岛素剂量调整必须遵循医嘱，因擅自使用本工具计算结果导致的任何后果，开发者不承担责任。</text>
+  </view>
+</view>

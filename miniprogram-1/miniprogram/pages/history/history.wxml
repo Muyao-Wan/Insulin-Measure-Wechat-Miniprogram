@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 醒目声明 -->
+  <view class="disclaimer-box">
+    <view class="disclaimer-title">⚠️ 重要声明</view>
+    <view class="disclaimer-main">以下历史记录仅供个人参考，不构成医疗建议。请务必遵循医嘱。</view>
+  </view>
+
+  <view class="history-list" wx:if="{{history.length > 0}}">
+    <view class="history-item" wx:for="{{history}}" wx:key="_id">
+      <view class="history-header">
+        <text class="history-date">{{item.dateStr}}</text>
+        <text class="history-dose">{{item.insulinDoseRounded}} 单位</text>
+      </view>
+      <view class="history-detail">
+        <text class="detail-text" wx:if="{{item.targetBloodSugar}}">血糖: {{item.currentBloodSugar}} → {{item.targetBloodSugar}} mmol/L</text>
+        <text class="detail-text" wx:else>空腹血糖(FPG): {{item.currentBloodSugar}} mmol/L</text>
+        <text class="detail-text">胰岛素: {{item.insulinName}}</text>
+        <text class="detail-text">补打类型: {{item.injectionType}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{history.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无计算历史</text>
+    <text class="empty-disclaimer">所有记录仅供参考，请遵循医嘱</text>
+  </view>
+
+  <view class="btn-wrapper" wx:if="{{history.length > 0}}">
+    <button class="btn-clear" bindtap="onClearHistory">清空历史</button>
+  </view>
+
+  <!-- 底部持久免责声明 -->
+  <view class="footer-disclaimer">
+    <text>⚕️ 免责声明：本工具所有计算结果仅供参考，不构成任何医疗建议。胰岛素剂量调整必须遵循医嘱，因擅自使用计算结果导致的任何后果，开发者不承担责任。</text>
+  </view>
+</view>
